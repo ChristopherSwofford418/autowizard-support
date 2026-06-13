@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete My Data — Auto Wizard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      min-height: 100vh;
+    }
+    header {
+      background: #0a7ea4;
+      color: #fff;
+      padding: 20px 24px;
+    }
+    header h1 { font-size: 1.4rem; font-weight: 700; }
+    header p { font-size: 0.85rem; opacity: 0.85; margin-top: 2px; }
+    main {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .card h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .card .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 24px; line-height: 1.5; }
+    .info {
+      background: #e8f4fd;
+      border: 1px solid #bee5eb;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: #0c5460;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #333; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      margin-bottom: 18px;
+      transition: border-color 0.15s;
+      background: #fafafa;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #0a7ea4;
+      background: #fff;
+    }
+    .checkbox-group { margin-bottom: 18px; }
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 400;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      flex-shrink: 0;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: #0a7ea4;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #085f7a; }
+    .back { display: inline-block; margin-bottom: 20px; color: #0a7ea4; text-decoration: none; font-size: 0.9rem; }
+    .back:hover { text-decoration: underline; }
+    .success {
+      display: none;
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      color: #155724;
+    }
+    .success h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .success p { font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Auto Wizard</h1>
+    <p>Data Deletion Request</p>
+  </header>
+
+  <main>
+    <a href="index.html" class="back">← Back to Support</a>
+    <div class="card">
+      <h2>Delete Your Data</h2>
+      <p class="subtitle">Request deletion of specific data from your Auto Wizard account. Your account will remain active unless you also request account deletion.</p>
+
+      <div class="info">
+        ℹ️ Some data (such as billing records) may be retained as required by applicable law for up to 7 years. All other selected data will be permanently deleted within <strong>30 days</strong>.
+      </div>
+
+      <form id="deleteDataForm">
+        <label for="email">Email Address (used to sign in)</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+        <label>Select data to delete:</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="data" value="vehicles" /> Vehicle records and profiles</label>
+          <label><input type="checkbox" name="data" value="maintenance" /> Maintenance history and logs</label>
+          <label><input type="checkbox" name="data" value="ai_history" /> AI conversation and diagnostic history</label>
+          <label><input type="checkbox" name="data" value="photos" /> Uploaded photos and documents</label>
+          <label><input type="checkbox" name="data" value="analytics" /> Usage analytics and preferences</label>
+          <label><input type="checkbox" name="data" value="all" /> All of the above</label>
+        </div>
+
+        <label for="comments">Additional comments (optional)</label>
+        <textarea id="comments" name="comments" placeholder="Any specific details about the data you want deleted…"></textarea>
+
+        <button type="submit" class="btn">Submit Data Deletion Request</button>
+      </form>
+
+      <div class="success" id="successMsg">
+        <h3>✅ Request Received</h3>
+        <p>Your data deletion request has been submitted. You will receive a confirmation email within 24 hours. The selected data will be permanently deleted within <strong>30 days</strong>.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('deleteDataForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      if (!email) return;
+      const checked = Array.from(document.querySelectorAll('input[name="data"]:checked')).map(c => c.value);
+      const comments = document.getElementById('comments').value;
+      const subject = encodeURIComponent('Data Deletion Request - Auto Wizard');
+      const body = encodeURIComponent(
+        'Data Deletion Request\n\nEmail: ' + email +
+        '\nData to delete: ' + (checked.join(', ') || 'Not specified') +
+        '\nComments: ' + (comments || 'None')
+      );
+      window.location.href = 'mailto:support@autowizard.app?subject=' + subject + '&body=' + body;
+      document.getElementById('deleteDataForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

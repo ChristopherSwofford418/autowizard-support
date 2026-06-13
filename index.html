@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Wizard — Support</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      min-height: 100vh;
+    }
+    header {
+      background: #0a7ea4;
+      color: #fff;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header svg { width: 36px; height: 36px; flex-shrink: 0; }
+    header h1 { font-size: 1.4rem; font-weight: 700; }
+    header p { font-size: 0.85rem; opacity: 0.85; margin-top: 2px; }
+    main {
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0a7ea4;
+      margin-bottom: 10px;
+    }
+    .card p { font-size: 0.95rem; line-height: 1.6; color: #444; margin-bottom: 14px; }
+    .card ul { padding-left: 20px; margin-bottom: 14px; }
+    .card ul li { font-size: 0.95rem; line-height: 1.7; color: #444; }
+    .btn {
+      display: inline-block;
+      background: #0a7ea4;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 4px;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #085f7a; }
+    .btn.secondary {
+      background: #f0f0f0;
+      color: #1d1d1f;
+    }
+    .btn.secondary:hover { background: #e0e0e0; }
+    .tag {
+      display: inline-block;
+      background: #fff3cd;
+      color: #856404;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 40px;
+    }
+    footer a { color: #0a7ea4; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="36" height="36" rx="8" fill="white" fill-opacity="0.2"/>
+      <path d="M18 7L8 13v10l10 6 10-6V13L18 7z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="18" cy="18" r="4" fill="white"/>
+    </svg>
+    <div>
+      <h1>Auto Wizard</h1>
+      <p>AI-powered car care &amp; maintenance</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Delete Your Account</h2>
+      <p>You can request deletion of your Auto Wizard account and all associated personal data at any time. Once deleted:</p>
+      <ul>
+        <li>Your profile, vehicle records, and maintenance history will be permanently removed</li>
+        <li>Your email address and authentication credentials will be deleted</li>
+        <li>Any subscription will be cancelled immediately with no further charges</li>
+        <li>Deletion is irreversible — data cannot be recovered after processing</li>
+      </ul>
+      <p>Requests are processed within <strong>30 days</strong>. You will receive a confirmation email when complete.</p>
+      <a href="delete-account.html" class="btn">Request Account Deletion</a>
+    </div>
+
+    <div class="card">
+      <h2>Delete Your Data</h2>
+      <p>You can request deletion of specific data without deleting your account. This includes:</p>
+      <ul>
+        <li>Vehicle records and maintenance logs</li>
+        <li>AI conversation history and diagnostics</li>
+        <li>Uploaded photos and documents</li>
+        <li>Usage analytics tied to your profile</li>
+      </ul>
+      <p>Note: Some data (e.g., billing records) may be retained as required by law for up to 7 years.</p>
+      <a href="delete-data.html" class="btn">Request Data Deletion</a>
+    </div>
+
+    <div class="card">
+      <h2>Contact Support</h2>
+      <p>Need help or have questions about your data? Our support team is here to assist.</p>
+      <a href="mailto:support@autowizard.app" class="btn secondary">Email Support</a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Auto Wizard &nbsp;|&nbsp;
+    <a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp;
+    <a href="terms.html">Terms of Service</a>
+  </footer>
+</body>
+</html>

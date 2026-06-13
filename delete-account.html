@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account — Auto Wizard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      min-height: 100vh;
+    }
+    header {
+      background: #0a7ea4;
+      color: #fff;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { font-size: 1.4rem; font-weight: 700; }
+    header p { font-size: 0.85rem; opacity: 0.85; margin-top: 2px; }
+    main {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .card h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .card .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 24px; line-height: 1.5; }
+    .warning {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: #856404;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #333; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      margin-bottom: 18px;
+      transition: border-color 0.15s;
+      background: #fafafa;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #0a7ea4;
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: #d9534f;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #c9302c; }
+    .back { display: inline-block; margin-bottom: 20px; color: #0a7ea4; text-decoration: none; font-size: 0.9rem; }
+    .back:hover { text-decoration: underline; }
+    .success {
+      display: none;
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      color: #155724;
+    }
+    .success h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .success p { font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Auto Wizard</h1>
+      <p>Account Deletion Request</p>
+    </div>
+  </header>
+
+  <main>
+    <a href="index.html" class="back">← Back to Support</a>
+    <div class="card">
+      <h2>Delete Your Account</h2>
+      <p class="subtitle">Submit this form to permanently delete your Auto Wizard account and all associated data. This action cannot be undone.</p>
+
+      <div class="warning">
+        ⚠️ <strong>Warning:</strong> Deleting your account will permanently remove all your vehicle records, maintenance history, AI diagnostics, and personal information. This cannot be reversed.
+      </div>
+
+      <form id="deleteForm">
+        <label for="email">Email Address (used to sign in)</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+        <label for="reason">Reason for deletion (optional)</label>
+        <select id="reason" name="reason">
+          <option value="">Select a reason…</option>
+          <option value="no_longer_needed">No longer need the app</option>
+          <option value="privacy">Privacy concerns</option>
+          <option value="switching">Switching to another service</option>
+          <option value="too_expensive">Too expensive</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="comments">Additional comments (optional)</label>
+        <textarea id="comments" name="comments" placeholder="Any feedback or additional details…"></textarea>
+
+        <button type="submit" class="btn">Submit Deletion Request</button>
+      </form>
+
+      <div class="success" id="successMsg">
+        <h3>✅ Request Received</h3>
+        <p>Your account deletion request has been submitted. You will receive a confirmation email within 24 hours. Your account and data will be permanently deleted within <strong>30 days</strong>.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('deleteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      if (!email) return;
+      // Send request via mailto as fallback
+      const reason = document.getElementById('reason').value;
+      const comments = document.getElementById('comments').value;
+      const subject = encodeURIComponent('Account Deletion Request - Auto Wizard');
+      const body = encodeURIComponent(
+        'Account Deletion Request\n\nEmail: ' + email +
+        '\nReason: ' + (reason || 'Not specified') +
+        '\nComments: ' + (comments || 'None') +
+        '\n\nPlease delete my account and all associated data.'
+      );
+      window.location.href = 'mailto:support@autowizard.app?subject=' + subject + '&body=' + body;
+      document.getElementById('deleteForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
